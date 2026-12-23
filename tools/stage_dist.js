@@ -12,7 +12,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 // Exact paths, or prefixes when they end in "/".
-const EXCLUDE = [".github/", "tools/", "README.md", "DEPLOY.md", ".gitignore", "PROMPT.md"];
+const EXCLUDE = [".github/", "tools/", "README.md", "CHANGELOG.md", "DEPLOY.md", ".gitignore", "PROMPT.md"];
 
 function fail(msg) {
   console.error("stage_dist: " + msg);
