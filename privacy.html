@@ -100,7 +100,7 @@ footer.site a{color:var(--muted)}
 <main class="panel">
 
 <h1>Privacy Policy</h1>
-<div class="updated">Last updated: 28 August 2026</div>
+<div class="updated">Last updated: 28 December 2026</div>
 
 <p class="lead">Pubvera is a small, independently run set of research tools. This
 page describes exactly what the service stores, what it deliberately does not
@@ -113,45 +113,67 @@ question about this policy, or to exercise any of the rights described below,
 write to <a href="mailto:laszlokasa6@gmail.com">laszlokasa6@gmail.com</a>.</p>
 
 <h2>What Pubvera stores</h2>
-<p>You can use the public search tools without an account. If you sign in with
-Google, the following is stored:</p>
+<p>Pubvera is free. The pages can be read without an account; running a search
+in an app needs a Google sign-in. When you sign in, the following is stored:</p>
 
 <div class="tablewrap">
 <table>
   <tr><th>Data</th><th>Why</th></tr>
   <tr><td>Email address</td><td>Identifies your account and is how you are contacted about it</td></tr>
-  <tr><td>Account identifier</td><td>Links your account to your plan and usage</td></tr>
-  <tr><td>Plan and sign-up date</td><td>Determines what your plan includes and when a trial ends</td></tr>
-  <tr><td>One row per analysis: which app, which AI model, how many tokens, what it cost, and when</td><td>Enforces the usage allowance included in your plan</td></tr>
+  <tr><td>Account identifier</td><td>Links your account to your usage</td></tr>
+  <tr><td>Account type and sign-up date</td><td>Sets the daily allowance, which is the same for every free account</td></tr>
+  <tr><td>One row per Corpova analysis: which app, which AI model, how many tokens, an estimated cost, and when</td><td>Enforces the daily allowance</td></tr>
 </table>
 </div>
 
-<p>That is the complete list. No name, no profile photo, no contact list, and no
+<p>That is the complete list for your account. No name, no profile photo, no contact list, and no
 Google data beyond the email address are requested or received.</p>
 
 <h2>What Pubvera does not store</h2>
 
 <div class="note">
-  <p><b>Your search text is not saved.</b> What you type into an analysis is sent
-  to the AI provider to produce the answer, and is then gone. There is no field
-  anywhere in the database that holds it, so it cannot be read back, exported, or
-  disclosed — not to anyone, and not to the operator.</p>
+  <p><b>Your search text is not linked to your account.</b> The account database
+  has no field for it. Two technical copies exist without your email or account. Some apps
+  keep a finished result in a temporary cache for up to 7 days, so that the same
+  question is answered faster, and that result can repeat the question. Devicera
+  writes the device name to its server log to trace errors, and in any app an error
+  line in the server log can repeat a search when a data source fails.</p>
 </div>
 
 <div class="note">
-  <p><b>Your own API key is not saved.</b> If you supply your own provider key, it
-  travels with that one request, is held in memory for the single call it pays
-  for, and is never written to disk or to the database. It is also stripped from
+  <p><b>Your own API key is not saved on the server.</b> AI analysis runs only
+  with a provider key that you supply. The key travels with that one request, is
+  held in memory for the single call it pays for, and is never written to disk or
+  to the database. Corpova and Trialvera can remember the key in your own
+  browser, but only if you tick the box for it. Without the tick, neither app saves
+  the key. The key is also stripped from
   the environment of every helper process the server runs.</p>
 </div>
 
+<h2>Using Pubvera from Claude</h2>
+<p>Some apps also offer a connector (MCP), which lets Claude run their searches for
+you. The connectors work without a Pubvera account and without a sign-in.</p>
+<ul>
+  <li><b>What arrives:</b> the name of the tool and the search values Claude fills in,
+  such as a keyword, a year or an amount. The request comes from Anthropic's servers,
+  not from your device. The connectors do not ask for the rest of your conversation,
+  and they do not read a name, an email address or a Claude account from the request.</li>
+  <li><b>What it is used for:</b> answering that one search. The search terms go to the
+  same public data sources as a search on the website.</li>
+  <li><b>What is kept:</b> no account record and no usage row. A result can stay in a
+  temporary cache for up to 7 days. The server log notes the kind of search, its
+  size, its duration and any error.</li>
+</ul>
+<p>What Claude does with your conversation is covered by Anthropic's own privacy policy.</p>
+
 <h2>Analytics and cookies</h2>
-<p>Pubvera runs no analytics. There is no Google Analytics, no Plausible, no
+<p>Pubvera runs no third-party analytics. There is no Google Analytics, no Plausible, no
 tracking pixel, and no advertising script on any page of the site or in any of
 the eight apps.</p>
-<p>The only cookies and browser storage used are the ones that keep you signed in
-after you log in with Google. If you never sign in, nothing is stored in your
-browser by Pubvera.</p>
+<p>Browser storage is used for two things: keeping you signed in, and remembering
+settings you choose, such as the theme, the table columns, the AI provider or the
+last form you filled in. These settings stay in your browser, and clearing the
+site data removes them.</p>
 <p>Note that the hosting providers below still see ordinary connection
 information — your IP address, browser type and the time of the request — in
 their server logs, as any website host does. That is a technical necessity of
@@ -166,17 +188,17 @@ specific purpose:</p>
   <tr><th>Service</th><th>What it handles</th><th>Where</th></tr>
   <tr><td>Google</td><td>Sign-in. Google confirms your identity and shares your email address</td><td>Global</td></tr>
   <tr><td>Supabase</td><td>Stores the account data listed above</td><td>Frankfurt, Germany (EU)</td></tr>
-  <tr><td>DeepSeek</td><td>Receives the text of an analysis and returns the AI verdict</td><td>China</td></tr>
-  <tr><td>Anthropic</td><td>Same, when you choose a Claude model</td><td>United States</td></tr>
+  <tr><td>Public data sources: OpenAlex, Crossref, PubMed, ClinicalTrials.gov, openFDA, NIH, NSF, Grants.gov</td><td>Receive the search terms needed to answer a search, without your email or account</td><td>Mostly United States</td></tr>
+  <tr><td>The AI provider you choose: Anthropic, OpenAI, Google Gemini, Groq, Mistral, DeepSeek, Z.ai, Moonshot, Qwen, MiniMax, xAI or OpenRouter</td><td>Receives the text of an AI analysis and returns the answer, only when you supply your own key for it</td><td>Depends on the provider</td></tr>
   <tr><td>Hetzner</td><td>Runs the servers the apps are hosted on</td><td>Germany (EU)</td></tr>
   <tr><td>Cloudflare</td><td>Serves the site and protects it from abuse</td><td>Global</td></tr>
 </table>
 </div>
 
 <div class="note">
-  <p><b>Sending an analysis abroad.</b> When an analysis runs, its text leaves the
-  EU: DeepSeek processes it in China, Anthropic in the United States. If that
-  matters for the material you are working with, do not put confidential or
+  <p><b>Sending an analysis abroad.</b> When an AI analysis runs, its text goes to
+  the provider you chose, under that provider's own terms, and usually leaves the
+  EU, for example to the United States or China. If that matters for the material you are working with, do not put confidential or
   personal information into an analysis — the public research question is all the
   tool needs.</p>
 </div>
@@ -184,9 +206,9 @@ specific purpose:</p>
 <h2>How long data is kept</h2>
 <ul>
   <li>Account data is kept while your account exists.</li>
-  <li>Usage rows are kept while your account exists, because allowances are calculated from them.</li>
-  <li>Search text is never stored, so there is nothing to delete.</li>
-  <li>Server logs are short-lived and are not used to build any profile of you.</li>
+  <li>Usage rows are kept while your account exists, because the daily allowance is calculated from them.</li>
+  <li>Cached search results are not linked to an account and are kept for at most 7 days.</li>
+  <li>Server logs are overwritten as new entries arrive and are not used to build any profile of you.</li>
 </ul>
 <p>Ask by email and your account and its usage rows will be deleted.</p>
 

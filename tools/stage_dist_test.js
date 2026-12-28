@@ -42,12 +42,12 @@ try {
 
   const data = execFileSync("git", ["ls-files", "-z", "data"], { cwd: root, encoding: "utf8" })
     .split("\0").filter((f) => f.endsWith(".json"));
-  const want = ["index.html", "privacy.html", "terms.html", "robots.txt",
+  const want = ["index.html", "privacy.html", "terms.html", "grantvera-connector.html", "robots.txt",
     "pubvera-favicon.svg", "pubvera-logo.svg", "pubvera-mark.svg", "_headers"].concat(data);
   for (const f of want) check("present: " + f, fs.existsSync(path.join(plain, f)));
   check("data/*.json found in git (" + data.length + ")", data.length > 0);
 
-  for (const f of ["README.md", "DEPLOY.md", ".gitignore", ".github", "tools"]) {
+  for (const f of ["README.md", "CHANGELOG.md", "DEPLOY.md", ".gitignore", ".github", "tools"]) {
     check("absent: " + f, fs.existsSync(plain) && !fs.existsSync(path.join(plain, f)));
   }
 
