@@ -36,6 +36,7 @@ const privacy = read("privacy.html"), connector = read("grantvera-connector.html
 check("privacy.html names both apps that can remember the key", privacy.includes("Corpova and Trialvera can remember the key"));
 check("privacy.html covers the connectors", privacy.includes("Using Pubvera from Claude") && privacy.includes("without a sign-in"));
 check("connector page has the server address", connector.includes("https://grantvera.pubvera.com/mcp"));
+check("connector page shows the Grants.gov notice", connector.includes("This product uses the Grants.gov API but is not endorsed or certified by the U.S. Department of Health and Human Services."));
 check("connector page has a contact", connector.includes("laszlokasa6@gmail.com"));
 const examples = (connector.match(/Example questions(.*?)Limits/) || ["", ""])[1].match(/[?.](?= |$)/g) || [];
 check("connector page has at least 3 example questions (" + examples.length + ")", examples.length >= 3);

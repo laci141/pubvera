@@ -8,6 +8,7 @@ All notable changes to the Pubvera hub are listed here. The format follows
 ### Added
 
 - `grantvera-connector.html`: how to add the Grantvera connector to Claude, its tools, example questions and limits.
+- The Grantvera connector page shows the notice that the Grants.gov API terms ask for.
 - Privacy Policy: what a search from Claude sends and what is kept.
 
 ### Fixed
