@@ -100,7 +100,7 @@ footer.site a{color:var(--muted)}
 <main class="panel">
 
 <h1>Privacy Policy</h1>
-<div class="updated">Last updated: 23 December 2026</div>
+<div class="updated">Last updated: 28 December 2026</div>
 
 <p class="lead">Pubvera is a small, independently run set of research tools. This
 page describes exactly what the service stores, what it deliberately does not
@@ -114,7 +114,7 @@ write to <a href="mailto:laszlokasa6@gmail.com">laszlokasa6@gmail.com</a>.</p>
 
 <h2>What Pubvera stores</h2>
 <p>Pubvera is free. The pages can be read without an account; running a search
-needs a Google sign-in. When you sign in, the following is stored:</p>
+in an app needs a Google sign-in. When you sign in, the following is stored:</p>
 
 <div class="tablewrap">
 <table>
@@ -136,17 +136,35 @@ Google data beyond the email address are requested or received.</p>
   has no field for it. Two technical copies exist without your email or account. Some apps
   keep a finished result in a temporary cache for up to 7 days, so that the same
   question is answered faster, and that result can repeat the question. Devicera
-  writes the device name to its server log to trace errors.</p>
+  writes the device name to its server log to trace errors, and in any app an error
+  line in the server log can repeat a search when a data source fails.</p>
 </div>
 
 <div class="note">
   <p><b>Your own API key is not saved on the server.</b> AI analysis runs only
   with a provider key that you supply. The key travels with that one request, is
   held in memory for the single call it pays for, and is never written to disk or
-  to the database. Corpova can remember the key in your own browser, but only if
-  you tick the box for it. The key is also stripped from
+  to the database. Corpova and Trialvera can remember the key in your own
+  browser, but only if you tick the box for it. Without the tick, neither app saves
+  the key. The key is also stripped from
   the environment of every helper process the server runs.</p>
 </div>
+
+<h2>Using Pubvera from Claude</h2>
+<p>Some apps also offer a connector (MCP), which lets Claude run their searches for
+you. The connectors work without a Pubvera account and without a sign-in.</p>
+<ul>
+  <li><b>What arrives:</b> the name of the tool and the search values Claude fills in,
+  such as a keyword, a year or an amount. The request comes from Anthropic's servers,
+  not from your device. The connectors do not ask for the rest of your conversation,
+  and they do not read a name, an email address or a Claude account from the request.</li>
+  <li><b>What it is used for:</b> answering that one search. The search terms go to the
+  same public data sources as a search on the website.</li>
+  <li><b>What is kept:</b> no account record and no usage row. A result can stay in a
+  temporary cache for up to 7 days. The server log notes the kind of search, its
+  size, its duration and any error.</li>
+</ul>
+<p>What Claude does with your conversation is covered by Anthropic's own privacy policy.</p>
 
 <h2>Analytics and cookies</h2>
 <p>Pubvera runs no third-party analytics. There is no Google Analytics, no Plausible, no
