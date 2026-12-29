@@ -16,7 +16,7 @@ function check(label, ok) {
   console.log((ok ? "PASS" : "FAIL") + "  " + label);
 }
 
-for (const [file, other] of [["privacy.html", "/terms.html"], ["terms.html", "/privacy.html"], ["grantvera-connector.html", "/privacy.html"], ["retractis-connector.html", "/privacy.html"]]) {
+for (const [file, other] of [["privacy.html", "/terms.html"], ["terms.html", "/privacy.html"], ["grantvera-connector.html", "/privacy.html"], ["retractis-connector.html", "/privacy.html"], ["recallis-connector.html", "/privacy.html"]]) {
   const html = fs.readFileSync(path.join(__dirname, "..", file), "utf8").replace(/\r\n/g, "\n").trimEnd();
   const text = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   check(file + " ends with </html>", html.endsWith("</html>"));
@@ -37,7 +37,7 @@ check("privacy.html names both apps that can remember the key", privacy.includes
 check("privacy.html covers the connectors", privacy.includes("Using Pubvera from Claude") && privacy.includes("without a sign-in"));
 check("connector page shows the Grants.gov notice", connector.includes("This product uses the Grants.gov API but is not endorsed or certified by the U.S. Department of Health and Human Services."));
 const index = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-for (const app of ["grantvera", "retractis"]) {
+for (const app of ["grantvera", "retractis", "recallis"]) {
   const file = app + "-connector.html", page = read(file);
   check(file + " has the server address", page.includes("https://" + app + ".pubvera.com/mcp"));
   check(file + " has a contact", page.includes("laszlokasa6@gmail.com"));
