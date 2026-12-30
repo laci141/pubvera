@@ -7,6 +7,7 @@ All notable changes to the Pubvera hub are listed here. The format follows
 
 ### Added
 
+- `recallis-connector.html`: how to add the Recallis connector to Claude, its tools, example questions and limits.
 - `retractis-connector.html`: how to add the Retractis connector to Claude, its tools, example questions and limits.
 
 ## 2026-12-28
