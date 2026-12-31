@@ -3,6 +3,12 @@
 All notable changes to the Pubvera hub are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-31
+
+### Added
+
+- Trialvera connector page and its footer link.
+
 ## 2026-12-29
 
 ### Added
